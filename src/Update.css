@@ -1,0 +1,155 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.custom-navbar {
+  height: 110px;
+  background: linear-gradient(90deg, orangered, #ff4500);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-title {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* MAIN CONTAINER */
+.container {
+  width: 85%;
+  margin: 40px auto;
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  min-height: 500px;
+}
+
+
+.left {
+  flex: 1;
+  background: linear-gradient(135deg, orangered, #ffbb00);
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.left h1 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.left p {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.signup {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.signup a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.image-box {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.image-box img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+.right {
+  flex: 1;
+  background: #ffffff;
+  padding: 50px 40px;
+}
+
+.right h2 {
+  font-size: 26px;
+  margin-bottom: 30px;
+  color: #002c6d;
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+form input {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+form input:focus {
+  border-color: #0b5ed7;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(11, 94, 215, 0.15);
+}
+
+
+form button {
+  margin-top: 10px;
+  padding: 12px;
+  background: #0b5ed7;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #084298;
+}
+
+
+.social {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #777;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .left,
+  .right {
+    width: 100%;
+  }
+} 

@@ -1,0 +1,72 @@
+/* MAIN CONTAINER */
+.CREATEcontainer {
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 30px 35px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(255, 94, 0, 0.87);
+}
+
+/* HEADING */
+.CREATEcontainer h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #ff7300;
+  font-weight: 600;
+}
+
+/* FORM */
+.CREATEcontainer form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* LABEL */
+.CREATEcontainer label {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+/* INPUT */
+.CREATEcontainer input {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.CREATEcontainer input:focus {
+  border-color: #fd6d0d;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(253, 13, 13, 0.2);
+}
+
+/* BUTTON */
+.CREATEcontainer button {
+  margin-top: 10px;
+  padding: 12px;
+background-color: #ff7300;
+  color: #080808;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.CREATEcontainer button:hover {
+   background-color: #45fd0d;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .CREATEcontainer {
+    margin: 40px 15px;
+    padding: 25px;
+  }
+}

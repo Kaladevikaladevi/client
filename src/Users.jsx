@@ -8,18 +8,32 @@ const BASE_URL = "https://server-ugpt.onrender.com";
 function Users() {
   const [users, setUsers] = useState([]);
 
+  // ✅ Fetch users
+  const fetchUsers = async () => {
+    try {
+      const res = await axios.get(`${BASE_URL}/getUsers`);
+      setUsers(res.data.users || res.data); // handle both cases
+    } catch (err) {
+      console.log("Error fetching users:", err);
+    }
+  };
+
   useEffect(() => {
-    axios.get(`${BASE_URL}/getUsers`)
-      .then(res => setUsers(res.data))
-      .catch(err => console.log(err));
+    fetchUsers();
   }, []);
 
-  const handleDelete = (id) => {
-    axios.delete(`${BASE_URL}/deleteUser/${id}`)
-      .then(() => {
-        setUsers(users.filter(user => user._id !== id));
-      })
-      .catch(err => console.log(err));
+  // ✅ Delete user
+  const handleDelete = async (id) => {
+    try {
+      await axios.delete(`${BASE_URL}/deleteUser/${id}`);
+      
+      // safer state update
+      setUsers((prevUsers) =>
+        prevUsers.filter((user) => user._id !== id)
+      );
+    } catch (err) {
+      console.log("Error deleting user:", err);
+    }
   };
 
   return (
@@ -44,28 +58,34 @@ function Users() {
           </thead>
 
           <tbody>
-            {users.map((user) => (
-              <tr key={user._id}>
-                <td>{user.name}</td>
-                <td>{user.email}</td>
-                <td>{user.age}</td>
-                <td>
-                  <Link
-                    to={`/update/${user._id}`}
-                    className="btn btn-outline-primary btn-sm me-2"
-                  >
-                    Update
-                  </Link>
+            {users.length > 0 ? (
+              users.map((user) => (
+                <tr key={user._id}>
+                  <td>{user.name}</td>
+                  <td>{user.email}</td>
+                  <td>{user.age}</td>
+                  <td>
+                    <Link
+                      to={`/update/${user._id}`}
+                      className="btn btn-outline-primary btn-sm me-2"
+                    >
+                      Update
+                    </Link>
 
-                  <button
-                    onClick={() => handleDelete(user._id)}
-                    className="btn btn-outline-danger btn-sm"
-                  >
-                    Delete
-                  </button>
-                </td>
+                    <button
+                      onClick={() => handleDelete(user._id)}
+                      className="btn btn-outline-danger btn-sm"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="4">No Users Found</td>
               </tr>
-            ))}
+            )}
           </tbody>
         </table>
       </div>
@@ -77,6 +97,6 @@ function Users() {
       </center>
     </>
   );
-}
+} 
 
 export default Users;
